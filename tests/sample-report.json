@@ -1,0 +1,1173 @@
+{
+  "group_id": "root_result_group",
+  "title": "All DigitalOcean Compliance Controls",
+  "description": "",
+  "tags": {},
+  "summary": {
+    "status": {
+      "alarm": 22,
+      "ok": 23,
+      "info": 3,
+      "skip": 1,
+      "error": 0
+    }
+  },
+  "groups": [
+    {
+      "group_id": "digitalocean_compliance.benchmark.all_controls",
+      "title": "All DigitalOcean Compliance Controls",
+      "description": "Every control in this mod, grouped by service.",
+      "tags": {
+        "category": "Compliance",
+        "plugin": "digitalocean",
+        "service": "DigitalOcean",
+        "type": "Benchmark"
+      },
+      "summary": {
+        "status": {
+          "alarm": 22,
+          "ok": 23,
+          "info": 3,
+          "skip": 1,
+          "error": 0
+        }
+      },
+      "groups": [
+        {
+          "group_id": "digitalocean_compliance.benchmark.all_controls_firewalls",
+          "title": "Firewalls",
+          "description": "Controls for firewalls.",
+          "tags": {
+            "category": "Compliance",
+            "plugin": "digitalocean",
+            "service": "DigitalOcean/Firewall",
+            "type": "Benchmark"
+          },
+          "summary": {
+            "status": {
+              "alarm": 5,
+              "ok": 5,
+              "info": 0,
+              "skip": 0,
+              "error": 0
+            }
+          },
+          "groups": [],
+          "controls": [
+            {
+              "summary": {
+                "alarm": 3,
+                "ok": 2,
+                "info": 0,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "fw-open-ssh has a rule for SSH (22) from any address. A Deny rule exposes nothing, but the scan cannot tell it from an Allow rule.",
+                  "resource": "do:firewall:f1",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "fw-wide-range has a rule for RDP (3389), SSH (22) from any address. A Deny rule exposes nothing, but the scan cannot tell it from an Allow rule.",
+                  "resource": "do:firewall:f2",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "fw-all-ports has a rule for RDP (3389), SSH (22) from any address. A Deny rule exposes nothing, but the scan cannot tell it from an Allow rule.",
+                  "resource": "do:firewall:f3",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "fw-safe does not open SSH or RDP to the internet.",
+                  "resource": "do:firewall:f4",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "fw-failed does not open SSH or RDP to the internet.",
+                  "resource": "do:firewall:f5",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.firewall_admin_ports_restricted",
+              "description": "Cloud firewalls should not allow SSH or RDP connections from any address. Deny rules from any address are reported too, because the scan cannot tell them from Allow rules.",
+              "severity": "critical",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Firewall",
+                "soc_2": "true"
+              },
+              "title": "SSH and RDP are closed to the internet",
+              "run_status": 4,
+              "run_error": ""
+            },
+            {
+              "summary": {
+                "alarm": 2,
+                "ok": 3,
+                "info": 0,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "fw-wide-range has a rule for Elasticsearch (9200), MySQL (3306), PostgreSQL (5432), Redis (6379), SQL Server (1433) from any address. A Deny rule exposes nothing, but the scan cannot tell it from an Allow rule.",
+                  "resource": "do:firewall:f2",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "fw-all-ports has a rule for Elasticsearch (9200), MongoDB (27017), MySQL (3306), PostgreSQL (5432), Redis (6379), SQL Server (1433) from any address. A Deny rule exposes nothing, but the scan cannot tell it from an Allow rule.",
+                  "resource": "do:firewall:f3",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "fw-open-ssh does not open common database ports to the internet.",
+                  "resource": "do:firewall:f1",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "fw-safe does not open common database ports to the internet.",
+                  "resource": "do:firewall:f4",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "fw-failed does not open common database ports to the internet.",
+                  "resource": "do:firewall:f5",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.firewall_database_ports_restricted",
+              "description": "Cloud firewalls should not allow connections to common database ports from any address. Deny rules from any address are reported too, because the scan cannot tell them from Allow rules.",
+              "severity": "critical",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Firewall",
+                "soc_2": "true"
+              },
+              "title": "Database ports are closed to the internet",
+              "run_status": 4,
+              "run_error": ""
+            }
+          ]
+        },
+        {
+          "group_id": "digitalocean_compliance.benchmark.all_controls_droplets",
+          "title": "Droplets",
+          "description": "Controls for droplets.",
+          "tags": {
+            "category": "Compliance",
+            "plugin": "digitalocean",
+            "service": "DigitalOcean/Droplet",
+            "type": "Benchmark"
+          },
+          "summary": {
+            "status": {
+              "alarm": 6,
+              "ok": 5,
+              "info": 0,
+              "skip": 1,
+              "error": 0
+            }
+          },
+          "groups": [],
+          "controls": [
+            {
+              "summary": {
+                "alarm": 1,
+                "ok": 2,
+                "info": 0,
+                "skip": 1,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "worker-3 has a public address and no cloud firewall.",
+                  "resource": "do:droplet:103",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                },
+                {
+                  "reason": "web-1 is covered by a cloud firewall.",
+                  "resource": "do:droplet:101",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "api-1 is covered by a cloud firewall.",
+                  "resource": "do:droplet:102",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "internal-1 has no public address.",
+                  "resource": "do:droplet:104",
+                  "status": "skip",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.droplet_protected_by_firewall",
+              "description": "Every Droplet with a public address should have a cloud firewall applied to it, directly or through a tag.",
+              "severity": "high",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Droplet",
+                "soc_2": "true"
+              },
+              "title": "Public Droplets sit behind a cloud firewall",
+              "run_status": 4,
+              "run_error": ""
+            },
+            {
+              "summary": {
+                "alarm": 3,
+                "ok": 1,
+                "info": 0,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "api-1 has backups disabled.",
+                  "resource": "do:droplet:102",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "worker-3 has backups disabled.",
+                  "resource": "do:droplet:103",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                },
+                {
+                  "reason": "internal-1 has backups disabled.",
+                  "resource": "do:droplet:104",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                },
+                {
+                  "reason": "web-1 has backups enabled.",
+                  "resource": "do:droplet:101",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.droplet_backups_enabled",
+              "description": "Droplets should have automated backups turned on so they can be restored.",
+              "severity": "medium",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Droplet",
+                "soc_2": "true"
+              },
+              "title": "Droplet backups are enabled",
+              "run_status": 4,
+              "run_error": ""
+            },
+            {
+              "summary": {
+                "alarm": 2,
+                "ok": 2,
+                "info": 0,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "api-1 has monitoring disabled.",
+                  "resource": "do:droplet:102",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "worker-3 has monitoring disabled.",
+                  "resource": "do:droplet:103",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                },
+                {
+                  "reason": "web-1 has monitoring enabled.",
+                  "resource": "do:droplet:101",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "internal-1 has monitoring enabled.",
+                  "resource": "do:droplet:104",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.droplet_monitoring_enabled",
+              "description": "Droplets should report resource metrics so problems can be detected.",
+              "severity": "low",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Droplet",
+                "soc_2": "true"
+              },
+              "title": "Droplet monitoring is enabled",
+              "run_status": 4,
+              "run_error": ""
+            }
+          ]
+        },
+        {
+          "group_id": "digitalocean_compliance.benchmark.all_controls_databases",
+          "title": "Managed databases",
+          "description": "Controls for managed databases.",
+          "tags": {
+            "category": "Compliance",
+            "plugin": "digitalocean",
+            "service": "DigitalOcean/Database",
+            "type": "Benchmark"
+          },
+          "summary": {
+            "status": {
+              "alarm": 5,
+              "ok": 6,
+              "info": 1,
+              "skip": 0,
+              "error": 0
+            }
+          },
+          "groups": [],
+          "controls": [
+            {
+              "summary": {
+                "alarm": 2,
+                "ok": 2,
+                "info": 0,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "prod-pg has no trusted sources configured.",
+                  "resource": "do:database:d1",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "open-mysql trusts every address.",
+                  "resource": "do:database:d2",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "orders-pg only accepts connections from its trusted sources.",
+                  "resource": "do:database:d3",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                },
+                {
+                  "reason": "cache-redis only accepts connections from its trusted sources.",
+                  "resource": "do:database:d4",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.database_trusted_sources_restricted",
+              "description": "Managed database clusters should list trusted sources and should not trust every address.",
+              "severity": "high",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Database",
+                "soc_2": "true"
+              },
+              "title": "Databases accept only trusted sources",
+              "run_status": 4,
+              "run_error": ""
+            },
+            {
+              "summary": {
+                "alarm": 2,
+                "ok": 1,
+                "info": 1,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "open-mysql offers a connection without SSL.",
+                  "resource": "do:database:d2",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "orders-pg offers a connection without SSL.",
+                  "resource": "do:database:d3",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                },
+                {
+                  "reason": "cache-redis did not report whether SSL is used.",
+                  "resource": "do:database:d4",
+                  "status": "info",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                },
+                {
+                  "reason": "prod-pg uses SSL for its connections.",
+                  "resource": "do:database:d1",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.database_connections_require_ssl",
+              "description": "Managed database clusters should only offer connections that use SSL.",
+              "severity": "high",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Database",
+                "soc_2": "true"
+              },
+              "title": "Database connections use SSL",
+              "run_status": 4,
+              "run_error": ""
+            },
+            {
+              "summary": {
+                "alarm": 1,
+                "ok": 3,
+                "info": 0,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "prod-pg runs on 1 node.",
+                  "resource": "do:database:d1",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "open-mysql runs on 2 nodes.",
+                  "resource": "do:database:d2",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "orders-pg runs on 3 nodes.",
+                  "resource": "do:database:d3",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                },
+                {
+                  "reason": "cache-redis runs on 2 nodes.",
+                  "resource": "do:database:d4",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.database_standby_node_configured",
+              "description": "Managed database clusters should have more than one node so they can fail over.",
+              "severity": "low",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Database",
+                "soc_2": "true"
+              },
+              "title": "Databases have a standby node",
+              "run_status": 4,
+              "run_error": ""
+            }
+          ]
+        },
+        {
+          "group_id": "digitalocean_compliance.benchmark.all_controls_kubernetes",
+          "title": "Kubernetes",
+          "description": "Controls for kubernetes.",
+          "tags": {
+            "category": "Compliance",
+            "plugin": "digitalocean",
+            "service": "DigitalOcean/Kubernetes",
+            "type": "Benchmark"
+          },
+          "summary": {
+            "status": {
+              "alarm": 1,
+              "ok": 1,
+              "info": 0,
+              "skip": 0,
+              "error": 0
+            }
+          },
+          "groups": [],
+          "controls": [
+            {
+              "summary": {
+                "alarm": 1,
+                "ok": 1,
+                "info": 0,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "old-k8s has automatic upgrades turned off.",
+                  "resource": "do:kubernetesCluster:k2",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                },
+                {
+                  "reason": "prod-k8s upgrades to new patch releases automatically.",
+                  "resource": "do:kubernetesCluster:k1",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.kubernetes_auto_upgrade_enabled",
+              "description": "Kubernetes clusters should install new patch releases during their maintenance window.",
+              "severity": "medium",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Kubernetes",
+                "soc_2": "true"
+              },
+              "title": "Kubernetes clusters upgrade automatically",
+              "run_status": 4,
+              "run_error": ""
+            }
+          ]
+        },
+        {
+          "group_id": "digitalocean_compliance.benchmark.all_controls_load_balancers",
+          "title": "Load balancers",
+          "description": "Controls for load balancers.",
+          "tags": {
+            "category": "Compliance",
+            "plugin": "digitalocean",
+            "service": "DigitalOcean/LoadBalancer",
+            "type": "Benchmark"
+          },
+          "summary": {
+            "status": {
+              "alarm": 2,
+              "ok": 2,
+              "info": 0,
+              "skip": 0,
+              "error": 0
+            }
+          },
+          "groups": [],
+          "controls": [
+            {
+              "summary": {
+                "alarm": 2,
+                "ok": 2,
+                "info": 0,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "plain-lb accepts HTTP and does not redirect it to HTTPS.",
+                  "resource": "do:loadBalancer:l1",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "unset-lb accepts HTTP and does not redirect it to HTTPS.",
+                  "resource": "do:loadBalancer:l4",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                },
+                {
+                  "reason": "redirect-lb redirects HTTP to HTTPS.",
+                  "resource": "do:loadBalancer:l2",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "blr1"
+                    }
+                  ]
+                },
+                {
+                  "reason": "tls-lb does not accept plain HTTP.",
+                  "resource": "do:loadBalancer:l3",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    },
+                    {
+                      "key": "region",
+                      "value": "nyc3"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.load_balancer_https_enforced",
+              "description": "Load balancers that accept plain HTTP should redirect it to HTTPS.",
+              "severity": "high",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/LoadBalancer",
+                "soc_2": "true"
+              },
+              "title": "Load balancers enforce HTTPS",
+              "run_status": 4,
+              "run_error": ""
+            }
+          ]
+        },
+        {
+          "group_id": "digitalocean_compliance.benchmark.all_controls_account",
+          "title": "Account and keys",
+          "description": "Controls for account and keys.",
+          "tags": {
+            "category": "Compliance",
+            "plugin": "digitalocean",
+            "service": "DigitalOcean/Account",
+            "type": "Benchmark"
+          },
+          "summary": {
+            "status": {
+              "alarm": 3,
+              "ok": 3,
+              "info": 1,
+              "skip": 0,
+              "error": 0
+            }
+          },
+          "groups": [],
+          "controls": [
+            {
+              "summary": {
+                "alarm": 1,
+                "ok": 1,
+                "info": 0,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "The account status is warning.",
+                  "resource": "do:account:a2",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean_two"
+                    }
+                  ]
+                },
+                {
+                  "reason": "The account is active and its email address is verified.",
+                  "resource": "do:account:a1",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.account_in_good_standing",
+              "description": "The DigitalOcean account should be active with a verified email address.",
+              "severity": "low",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Account",
+                "soc_2": "true"
+              },
+              "title": "The account is active and verified",
+              "run_status": 4,
+              "run_error": ""
+            },
+            {
+              "summary": {
+                "alarm": 2,
+                "ok": 2,
+                "info": 1,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "SSH key 1 is an RSA key shorter than 2048 bits.",
+                  "resource": "do:key:1",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "SSH key 4 is a DSA key.",
+                  "resource": "do:key:4",
+                  "status": "alarm",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "SSH key 5 could not be measured.",
+                  "resource": "do:key:5",
+                  "status": "info",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "SSH key 2 uses an accepted key type (ssh-rsa).",
+                  "resource": "do:key:2",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                },
+                {
+                  "reason": "SSH key 3 uses an accepted key type (ssh-ed25519).",
+                  "resource": "do:key:3",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.ssh_key_strong_type",
+              "description": "SSH keys saved to the account should not be DSA keys or RSA keys shorter than 2048 bits.",
+              "severity": "medium",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Account",
+                "soc_2": "true"
+              },
+              "title": "Stored SSH keys are strong",
+              "run_status": 4,
+              "run_error": ""
+            }
+          ]
+        },
+        {
+          "group_id": "digitalocean_compliance.benchmark.all_controls_monitoring",
+          "title": "Monitoring",
+          "description": "Controls for monitoring.",
+          "tags": {
+            "category": "Compliance",
+            "plugin": "digitalocean",
+            "service": "DigitalOcean/Monitoring",
+            "type": "Benchmark"
+          },
+          "summary": {
+            "status": {
+              "alarm": 0,
+              "ok": 1,
+              "info": 1,
+              "skip": 0,
+              "error": 0
+            }
+          },
+          "groups": [],
+          "controls": [
+            {
+              "summary": {
+                "alarm": 0,
+                "ok": 1,
+                "info": 1,
+                "skip": 0,
+                "error": 0
+              },
+              "results": [
+                {
+                  "reason": "No enabled alert policy was found. The scan cannot read rules created in DigitalOcean Insights, so check Insights > Alerts.",
+                  "resource": "do:account:a2",
+                  "status": "info",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean_two"
+                    }
+                  ]
+                },
+                {
+                  "reason": "The account has 2 enabled alert policies.",
+                  "resource": "do:account:a1",
+                  "status": "ok",
+                  "dimensions": [
+                    {
+                      "key": "connection_name",
+                      "value": "digitalocean"
+                    }
+                  ]
+                }
+              ],
+              "control_id": "control.monitoring_alert_policy_enabled",
+              "description": "The account should send an alert when a monitored resource crosses a threshold. The scan cannot read rules created in DigitalOcean Insights, so those need checking by hand.",
+              "severity": "medium",
+              "tags": {
+                "category": "Compliance",
+                "iso_27001": "true",
+                "plugin": "digitalocean",
+                "service": "DigitalOcean/Monitoring",
+                "soc_2": "true"
+              },
+              "title": "At least one alert policy is enabled",
+              "run_status": 4,
+              "run_error": ""
+            }
+          ]
+        }
+      ],
+      "controls": null
+    }
+  ],
+  "controls": null
+}

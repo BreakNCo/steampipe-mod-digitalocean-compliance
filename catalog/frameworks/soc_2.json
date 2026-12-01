@@ -1,0 +1,71 @@
+{
+  "id": "soc_2",
+  "title": "DigitalOcean SOC 2",
+  "description": "Checks grouped by the Trust Services Criteria reference they help evidence. The mapping and wording are the maintainers' own. It is not an audit opinion and is not endorsed by the AICPA.",
+  "sections": [
+    {
+      "ref": "CC6",
+      "title": "Logical and Physical Access"
+    },
+    {
+      "ref": "CC7",
+      "title": "System Operations"
+    },
+    {
+      "ref": "A1",
+      "title": "Availability"
+    }
+  ],
+  "requirements": [
+    {
+      "ref": "CC6.1",
+      "title": "Access to systems is controlled",
+      "checks": [
+        "database_trusted_sources_restricted",
+        "ssh_key_strong_type",
+        "account_in_good_standing"
+      ]
+    },
+    {
+      "ref": "CC6.6",
+      "title": "Systems are protected from outside threats",
+      "checks": [
+        "firewall_admin_ports_restricted",
+        "firewall_database_ports_restricted",
+        "droplet_protected_by_firewall",
+        "database_trusted_sources_restricted"
+      ]
+    },
+    {
+      "ref": "CC6.7",
+      "title": "Data is protected while it moves",
+      "checks": [
+        "load_balancer_https_enforced",
+        "database_connections_require_ssl"
+      ]
+    },
+    {
+      "ref": "CC7.1",
+      "title": "Weaknesses are found and addressed",
+      "checks": [
+        "kubernetes_auto_upgrade_enabled"
+      ]
+    },
+    {
+      "ref": "CC7.2",
+      "title": "Systems are monitored for unusual activity",
+      "checks": [
+        "droplet_monitoring_enabled",
+        "monitoring_alert_policy_enabled"
+      ]
+    },
+    {
+      "ref": "A1.2",
+      "title": "Backup and recovery arrangements exist",
+      "checks": [
+        "droplet_backups_enabled",
+        "database_standby_node_configured"
+      ]
+    }
+  ]
+}

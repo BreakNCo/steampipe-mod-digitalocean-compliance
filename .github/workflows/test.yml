@@ -1,0 +1,36 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    env:
+      POWERPIPE_VERSION: v1.5.4
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Powerpipe
+        run: |
+          curl -fsSL "https://github.com/turbot/powerpipe/releases/download/${POWERPIPE_VERSION}/powerpipe.linux.amd64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin powerpipe
+          powerpipe --version
+
+      - name: Add the Postgres tools to PATH
+        run: echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
+
+      - name: Check the rules
+        run: node --test tests/rules.test.mjs
+
+      - name: Run every check against stand-in tables
+        run: node tests/run.mjs

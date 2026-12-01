@@ -1,0 +1,77 @@
+{
+  "firewall_admin_ports_restricted": {
+    "do:firewall:f1": "alarm",
+    "do:firewall:f2": "alarm",
+    "do:firewall:f3": "alarm",
+    "do:firewall:f4": "ok",
+    "do:firewall:f5": "ok"
+  },
+  "firewall_database_ports_restricted": {
+    "do:firewall:f1": "ok",
+    "do:firewall:f2": "alarm",
+    "do:firewall:f3": "alarm",
+    "do:firewall:f4": "ok",
+    "do:firewall:f5": "ok"
+  },
+  "droplet_protected_by_firewall": {
+    "do:droplet:101": "ok",
+    "do:droplet:102": "ok",
+    "do:droplet:103": "alarm",
+    "do:droplet:104": "skip"
+  },
+  "droplet_backups_enabled": {
+    "do:droplet:101": "ok",
+    "do:droplet:102": "alarm",
+    "do:droplet:103": "alarm",
+    "do:droplet:104": "alarm"
+  },
+  "droplet_monitoring_enabled": {
+    "do:droplet:101": "ok",
+    "do:droplet:102": "alarm",
+    "do:droplet:103": "alarm",
+    "do:droplet:104": "ok"
+  },
+  "database_trusted_sources_restricted": {
+    "do:database:d1": "alarm",
+    "do:database:d2": "alarm",
+    "do:database:d3": "ok",
+    "do:database:d4": "ok"
+  },
+  "database_connections_require_ssl": {
+    "do:database:d1": "ok",
+    "do:database:d2": "alarm",
+    "do:database:d3": "alarm",
+    "do:database:d4": "info"
+  },
+  "database_standby_node_configured": {
+    "do:database:d1": "alarm",
+    "do:database:d2": "ok",
+    "do:database:d3": "ok",
+    "do:database:d4": "ok"
+  },
+  "kubernetes_auto_upgrade_enabled": {
+    "do:kubernetesCluster:k1": "ok",
+    "do:kubernetesCluster:k2": "alarm"
+  },
+  "load_balancer_https_enforced": {
+    "do:loadBalancer:l1": "alarm",
+    "do:loadBalancer:l2": "ok",
+    "do:loadBalancer:l3": "ok",
+    "do:loadBalancer:l4": "alarm"
+  },
+  "account_in_good_standing": {
+    "do:account:a1": "ok",
+    "do:account:a2": "alarm"
+  },
+  "ssh_key_strong_type": {
+    "do:key:1": "alarm",
+    "do:key:2": "ok",
+    "do:key:3": "ok",
+    "do:key:4": "alarm",
+    "do:key:5": "info"
+  },
+  "monitoring_alert_policy_enabled": {
+    "do:account:a1": "ok",
+    "do:account:a2": "info"
+  }
+}

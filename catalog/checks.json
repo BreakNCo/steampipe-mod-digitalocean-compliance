@@ -1,0 +1,145 @@
+{
+  "services": [
+    {
+      "id": "firewalls",
+      "title": "Firewalls",
+      "tag": "Firewall"
+    },
+    {
+      "id": "droplets",
+      "title": "Droplets",
+      "tag": "Droplet"
+    },
+    {
+      "id": "databases",
+      "title": "Managed databases",
+      "tag": "Database"
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes",
+      "tag": "Kubernetes"
+    },
+    {
+      "id": "load_balancers",
+      "title": "Load balancers",
+      "tag": "LoadBalancer"
+    },
+    {
+      "id": "account",
+      "title": "Account and keys",
+      "tag": "Account"
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring",
+      "tag": "Monitoring"
+    }
+  ],
+  "checks": [
+    {
+      "id": "firewall_admin_ports_restricted",
+      "service": "firewalls",
+      "severity": "critical",
+      "title": "SSH and RDP are closed to the internet",
+      "description": "Cloud firewalls should not allow SSH or RDP connections from any address. Deny rules from any address are reported too, because the scan cannot tell them from Allow rules.",
+      "remediation": "In Networking > Firewalls, replace the 'All IPv4' and 'All IPv6' sources on SSH and RDP rules with your office, VPN or bastion addresses."
+    },
+    {
+      "id": "firewall_database_ports_restricted",
+      "service": "firewalls",
+      "severity": "critical",
+      "title": "Database ports are closed to the internet",
+      "description": "Cloud firewalls should not allow connections to common database ports from any address. Deny rules from any address are reported too, because the scan cannot tell them from Allow rules.",
+      "remediation": "In Networking > Firewalls, limit database port rules to the Droplets, tags or addresses that need them."
+    },
+    {
+      "id": "droplet_protected_by_firewall",
+      "service": "droplets",
+      "severity": "high",
+      "title": "Public Droplets sit behind a cloud firewall",
+      "description": "Every Droplet with a public address should have a cloud firewall applied to it, directly or through a tag.",
+      "remediation": "Add the Droplet, or one of its tags, to a cloud firewall in Networking > Firewalls."
+    },
+    {
+      "id": "droplet_backups_enabled",
+      "service": "droplets",
+      "severity": "medium",
+      "title": "Droplet backups are enabled",
+      "description": "Droplets should have automated backups turned on so they can be restored.",
+      "remediation": "Open the Droplet, go to Backups and enable a backup plan."
+    },
+    {
+      "id": "droplet_monitoring_enabled",
+      "service": "droplets",
+      "severity": "low",
+      "title": "Droplet monitoring is enabled",
+      "description": "Droplets should report resource metrics so problems can be detected.",
+      "remediation": "Install the DigitalOcean metrics agent on the Droplet."
+    },
+    {
+      "id": "database_trusted_sources_restricted",
+      "service": "databases",
+      "severity": "high",
+      "title": "Databases accept only trusted sources",
+      "description": "Managed database clusters should list trusted sources and should not trust every address.",
+      "remediation": "Open the database cluster, go to Settings > Trusted sources, and add only the resources and addresses that need access."
+    },
+    {
+      "id": "database_connections_require_ssl",
+      "service": "databases",
+      "severity": "high",
+      "title": "Database connections use SSL",
+      "description": "Managed database clusters should only offer connections that use SSL.",
+      "remediation": "Use the SSL connection details for every client and recreate any cluster that offers an unencrypted connection."
+    },
+    {
+      "id": "database_standby_node_configured",
+      "service": "databases",
+      "severity": "low",
+      "title": "Databases have a standby node",
+      "description": "Managed database clusters should have more than one node so they can fail over.",
+      "remediation": "Resize the cluster to add at least one standby node. Single-node clusters used only for testing can be accepted as an exception."
+    },
+    {
+      "id": "kubernetes_auto_upgrade_enabled",
+      "service": "kubernetes",
+      "severity": "medium",
+      "title": "Kubernetes clusters upgrade automatically",
+      "description": "Kubernetes clusters should install new patch releases during their maintenance window.",
+      "remediation": "Open the cluster settings and turn on automatic upgrades."
+    },
+    {
+      "id": "load_balancer_https_enforced",
+      "service": "load_balancers",
+      "severity": "high",
+      "title": "Load balancers enforce HTTPS",
+      "description": "Load balancers that accept plain HTTP should redirect it to HTTPS.",
+      "remediation": "Add an HTTPS forwarding rule and turn on the HTTP to HTTPS redirect in the load balancer settings."
+    },
+    {
+      "id": "account_in_good_standing",
+      "service": "account",
+      "severity": "low",
+      "title": "The account is active and verified",
+      "description": "The DigitalOcean account should be active with a verified email address.",
+      "remediation": "Verify the account email address and resolve any account warnings in the control panel."
+    },
+    {
+      "id": "ssh_key_strong_type",
+      "service": "account",
+      "severity": "medium",
+      "title": "Stored SSH keys are strong",
+      "description": "SSH keys saved to the account should not be DSA keys or RSA keys shorter than 2048 bits.",
+      "remediation": "Create an Ed25519 key, add it to your servers and remove the weak key from Settings > Security."
+    },
+    {
+      "id": "monitoring_alert_policy_enabled",
+      "service": "monitoring",
+      "severity": "medium",
+      "title": "At least one alert policy is enabled",
+      "description": "The account should send an alert when a monitored resource crosses a threshold. The scan cannot read rules created in DigitalOcean Insights, so those need checking by hand.",
+      "remediation": "In DigitalOcean, open Insights > Alerts > Alert Rules and make sure at least one rule is enabled and sends notifications."
+    }
+  ]
+}

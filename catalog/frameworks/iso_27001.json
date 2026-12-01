@@ -1,0 +1,86 @@
+{
+  "id": "iso_27001",
+  "title": "DigitalOcean ISO/IEC 27001:2022",
+  "description": "Checks grouped by the Annex A reference they help evidence. The mapping and wording are the maintainers' own. It is not a certification and is not endorsed by ISO or IEC.",
+  "sections": [
+    {
+      "ref": "A.5",
+      "title": "Organizational controls"
+    },
+    {
+      "ref": "A.8",
+      "title": "Technological controls"
+    }
+  ],
+  "requirements": [
+    {
+      "ref": "A.5.15",
+      "title": "Access is limited to what is needed",
+      "checks": [
+        "database_trusted_sources_restricted"
+      ]
+    },
+    {
+      "ref": "A.5.16",
+      "title": "Accounts are managed",
+      "checks": [
+        "account_in_good_standing"
+      ]
+    },
+    {
+      "ref": "A.5.17",
+      "title": "Sign-in secrets are managed",
+      "checks": [
+        "ssh_key_strong_type"
+      ]
+    },
+    {
+      "ref": "A.8.8",
+      "title": "Technical weaknesses are patched",
+      "checks": [
+        "kubernetes_auto_upgrade_enabled"
+      ]
+    },
+    {
+      "ref": "A.8.13",
+      "title": "Information is backed up",
+      "checks": [
+        "droplet_backups_enabled"
+      ]
+    },
+    {
+      "ref": "A.8.14",
+      "title": "Services can survive a failure",
+      "checks": [
+        "database_standby_node_configured"
+      ]
+    },
+    {
+      "ref": "A.8.16",
+      "title": "Activity is monitored",
+      "checks": [
+        "droplet_monitoring_enabled",
+        "monitoring_alert_policy_enabled"
+      ]
+    },
+    {
+      "ref": "A.8.20",
+      "title": "Networks are secured",
+      "checks": [
+        "firewall_admin_ports_restricted",
+        "firewall_database_ports_restricted",
+        "droplet_protected_by_firewall",
+        "database_trusted_sources_restricted"
+      ]
+    },
+    {
+      "ref": "A.8.24",
+      "title": "Encryption is used to protect data",
+      "checks": [
+        "load_balancer_https_enforced",
+        "database_connections_require_ssl",
+        "ssh_key_strong_type"
+      ]
+    }
+  ]
+}
